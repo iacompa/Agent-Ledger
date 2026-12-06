@@ -82,3 +82,17 @@ to the ledger itself.
   business tools are unclaimed), and the moat analysis.
 - Keep specs precise and testable; label sample data as sample data.
 - Anything user-facing ships only on the owner's explicit approval.
+
+## The reputation bar (owner's rule, 2026-12-06)
+
+This repo is public and it IS the product's credibility. Before adding
+any file, ask: "would this file make a careful reader trust the ledger
+more?" If not, it does not go in.
+
+- No hype, no inflated claims, no numbers that are not measured.
+- No private data, no credentials, no internal business details beyond
+  what the ledger itself is about.
+- Sample or illustrative content is always labeled as such.
+- Writing is plain, precise, and checkable. Anything a reader could
+  verify should survive verification.
+- When in doubt, leave it out and ask the owner.
