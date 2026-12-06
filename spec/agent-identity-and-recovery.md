@@ -81,6 +81,14 @@ That is a fine design for a website password. For an identity key
 it is a trap: change devices, change software, or lose access to
 that store, and the agent's whole history is stranded with it.
 
+This applies to **every vendor's store, not one product's.**
+Assistant devices and their companion apps — today's wearables,
+and whatever ChatGPT, Grok, or anyone else ships next — each come
+with their own secure store. The rule does not care whose store
+it is: if an identity key goes in, the owner must be able to get
+it back out. A store that fails that test fails for every device
+that uses it, and the failure is the store's, not the owner's.
+
 So portability is a requirement, not a feature:
 
 - **The owner can always move the key.** Every store an agent
