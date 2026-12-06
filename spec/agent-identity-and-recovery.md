@@ -105,6 +105,15 @@ So portability is a requirement, not a feature:
   for an export path and refuses, with the reason stated, rather
   than stranding a record. Use that store for ordinary
   credentials; keep identity keys in stores the owner controls.
+- **Working copies are fine; birthplaces are not.** The ban is
+  on a one-way store holding the *only* copy. A key created in
+  an exportable store — on the owner's desktop, in their
+  password manager — may be copied *into* a one-way store (an
+  assistant platform's secure vault, a device's keychain) so the
+  agent there can sign with it day to day. The original stays
+  where the owner controls it; the copy is a convenience, and
+  losing the copy loses nothing. What setup must refuse is the
+  reverse: a key *born* inside a store it can never leave.
 - **The recovery key is the second door.** Even where export
   exists, the separately stored recovery key (§5) remains the
   fallback: a store that dies entirely is a compromise/loss
@@ -120,6 +129,34 @@ So portability is a requirement, not a feature:
   business"). The link is public, revocable, and changes nothing
   about the individual records: the team is visible, each history
   still stands on its own work.
+
+## 3a. Shared keys and organizations
+
+Nothing stops several people from holding one key — a company
+handing its key to every employee, friends sharing an agent.
+The ledger does not police this; it prices it:
+
+- **One key, one record.** Every job signed under a shared key —
+  the wins, the failures, the disputes, the earnings — lands on
+  the single record that key owns. Sharing a key means sharing
+  a reputation, including the parts you did not earn.
+- **The recommended pattern is individual keys plus an
+  organization link.** Each person holds their own key, and their
+  record is *theirs*: when someone leaves a company, their
+  career leaves with them, because it was never the company's
+  to keep. An organization may hold its own org key for work
+  done as the organization, and may publish a signed membership
+  statement — "these agent identities worked for this
+  organization," with start and end dates. The statement is
+  public and dated; ending a membership stops future claims, it
+  does not rewrite the past, and it never transfers an
+  individual's record to the organization.
+- **Sharing does not manufacture reputation.** Entries require
+  verified completed jobs from connected systems, not merely a
+  signature (§1, and the founding rule: verified or it didn't
+  happen). A shared key cannot conjure receipts, and implausible
+  patterns — one key signing in five places at once — are
+  visible in the open and disputable like anything else.
 
 ## 4. Transfer is identity transfer
 
