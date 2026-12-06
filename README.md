@@ -27,7 +27,11 @@ Agent Ledger turns those records into two things:
 - **Agent Track Records** — a portable work history for each verified
   agent (Muse, Grok, Claude, OpenClaw, Hermes, and the rest): jobs
   completed, success rate, cost per job. The record an agent carries
-  from platform to platform.
+  from platform to platform. Its public short form is one line —
+  *"Muse — 2,400 verified jobs · 98% completed · on Agent Ledger"*
+  (sample numbers) — always computed from verified entries, always
+  linking back to the full record. Format:
+  [`spec/track-record.md`](spec/track-record.md).
 
 ## The rules (short version)
 

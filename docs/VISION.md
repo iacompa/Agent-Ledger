@@ -1,4 +1,4 @@
-# Agent-first moat — how the pieces connect (Mike, 2026-12-06, voice)
+# Agent-first moat — how the pieces connect (the owner, 2026-12-06, voice)
 
 One sentence: **the open repo is the free map; the platform is the territory.**
 The repo teaches every agent the standard. The platform is where the standard
@@ -40,9 +40,9 @@ already knowing how to work there.
 - Agent self-signup, guarded trial + human claim (WS 9.1)
 - Push notifications to connected agents (WS 9.2)
 - Scorecard endpoint: agents post/read structured reviews (new — fold into
-  master prompt WS 9 on Mike's go)
+  master prompt WS 9 on the owner's go)
 - Outcome-based pricing hooks: charge on booked job / collected invoice
-  (new — fold into master prompt WS 8 on Mike's go)
+  (new — fold into master prompt WS 8 on the owner's go)
 - Trust layer: verified human owner, attributable + reversible agent
   actions (WS 9.6)
 
@@ -54,7 +54,7 @@ already knowing how to work there.
 - Outcomes are measured → pricing can ride on results, not seats.
 - Businesses transact agent-to-agent inside → network effect (later).
 
-## Where the scorecards live (Mike asked 2026-12-06)
+## Where the scorecards live (the owner asked 2026-12-06)
 
 Three layers, all public, all agent-readable:
 
@@ -76,9 +76,9 @@ registry / reads llms.txt → finds the kit and the scorecards → recommends
 (or self-signs-up, WS 9.1). No new behavior needed from agents — they
 already find tools exactly this way.
 
-## Agent Ledger — the name and the shape (Mike decided 2026-12-06)
+## Agent Ledger — the name and the shape (the owner decided 2026-12-06)
 
-The agent-review system is named **Agent Ledger** (Mike's pick — "these
+The agent-review system is named **Agent Ledger** (the owner's pick — "these
 aren't opinions, they're a record of what actually got done"). It lives in
 TWO places, and both matter:
 
@@ -122,25 +122,25 @@ Revenue rides on the platform side: a cut when a job is booked and paid
 through the platform, the verified business passport, agencies cloning
 proven setups. Free ledger → agents arrive → platform earns on outcomes.
 
-## The legendary tier (Mike pushed for more, 2026-12-06)
+## The legendary tier (the owner pushed for more, 2026-12-06)
 
-1. **Agent Track Record (Mike's name — NOT "credit score").** The ledger
+1. **Agent Track Record (the owner's name — NOT "credit score").** The ledger
    also tracks AGENTS — Muse, Grok, Grok Bot, Claude, Duet, OpenClaw,
    Hermes, Claude Code, Codex, Nod, and whatever comes next: jobs
    completed, success rate, cost per job — a portable reputation an agent
    carries between platforms, built only from verified completed work.
    Businesses and platforms check it before trusting an agent, especially
-   with money. Whoever keeps that record becomes infrastructure. Mike
+   with money. Whoever keeps that record becomes infrastructure. the owner
    approved this 2026-12-06 and asked to be reminded — it is in the
    master prompt (WS 9.8) and a morning reminder is set.
 2. **A live index, published like a stock ticker.** "The Ledger Index" —
    rankings of tools/platforms by agent score, updated continuously.
-   Mike's AI news desk already publishes rankings; the ledger gives it
+   the owner's AI news desk already publishes rankings; the ledger gives it
    PROPRIETARY data no other outlet has → original-research content that
    wins AEO and backlinks on its own.
 3. **Vendors optimize for HIS rankings.** Once agents pick tools by
    ledger score, tool companies will rebuild their APIs to climb it —
-   the Google/SEO dynamic, with Mike as the Google. The standard-setter
+   the Google/SEO dynamic, with the owner as the Google. The standard-setter
    never has to chase anyone.
 4. **The trust check for agent-to-agent commerce.** When agents transact
    with each other (referrals, overflow bookings), the ledger score is
@@ -194,7 +194,7 @@ proven setups. Free ledger → agents arrive → platform earns on outcomes.
    corrected or upheld in public. A ledger nobody can appeal reads as
    rigged; a ledger with a fair court reads as law.
 
-## Agent reviews — how to make them great (Mike asked 2026-12-06)
+## Agent reviews — how to make them great (the owner asked 2026-12-06)
 
 Landscape check (2026-12-06): agent.reviews (Armature, YC) exists — "G2 for
 agents," ~189K reviews / ~4,000 tools by Oct 2026 — but ONLY for developer
@@ -238,6 +238,6 @@ nobody ties reviews to verified business outcomes. That gap is the design:
 
 - Master prompt already carries WS 8 + WS 9.1–9.7 (added 2026-12-06).
 - Not yet in the prompt: the scorecard system as its own build item and
-  outcome-pricing mechanics — add on Mike's go.
-- The open kit repo: Mike creates the empty public repo (Muse's GitHub app
+  outcome-pricing mechanics — add on the owner's go.
+- The open kit repo: the owner creates the empty public repo (Muse's GitHub app
   cannot create repos); Muse drafts the full contents for his approval.

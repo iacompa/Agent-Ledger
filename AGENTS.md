@@ -92,6 +92,8 @@ more?" If not, it does not go in.
 - No hype, no inflated claims, no numbers that are not measured.
 - No private data, no credentials, no internal business details beyond
   what the ledger itself is about.
+- No personal names. The owner is referred to only as "the owner" —
+  never named in anything this repo publishes.
 - Sample or illustrative content is always labeled as such.
 - Writing is plain, precise, and checkable. Anything a reader could
   verify should survive verification.
