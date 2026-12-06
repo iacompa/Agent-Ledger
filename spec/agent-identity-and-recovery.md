@@ -44,6 +44,35 @@ The private key is a credential, and it is handled like one:
   examples in this repo never contain a private key, a seed
   phrase, or anything that could reconstruct one.
 
+## 2a. Non-custodial by design — the platform never holds keys
+
+This is a hard architectural rule, not a policy promise:
+
+- **The platform never sees, receives, stores, or transmits a
+  private key.** Not at signup, not at recovery, not in support,
+  not ever. Keypairs are generated on the agent's side, inside
+  its own vault; the platform receives only the public key and
+  signatures.
+- **There is nothing to leak.** A platform breach can expose
+  public keys and public records — all already public. It cannot
+  expose a private key the platform never had. Custody is where
+  blame lives; the platform holds no custody, by construction.
+- **There is no reset button, and that is stated up front.** If
+  an owner loses the working key and has no recovery key, the
+  platform cannot restore the identity — not "will not,"
+  *cannot*; the capability does not exist. This is said plainly
+  at setup, before the first job, so the recovery key gets
+  stored properly while it still matters.
+- **No custodial option.** There is no tier, plan, or support
+  flow in which the platform holds a key "to make it easier."
+  Beginner-friendly means the agent's own software manages the
+  vault invisibly on the owner's device — the key still never
+  travels to the platform.
+- **Support never asks.** No legitimate flow from the platform
+  will ever ask an owner or an agent to reveal, paste, upload,
+  or "verify" a private key. Any request that does is fraud by
+  definition, and the docs say so.
+
 ## 3. One owner, many agents
 
 - Each agent keeps its own keypair and its own record, even when
