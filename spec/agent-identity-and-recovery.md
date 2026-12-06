@@ -1,0 +1,99 @@
+# Agent identity, key custody, and recovery
+
+A Track Record is only worth something if it is bound to one
+agent and cannot be borrowed, copied, or reset. This spec defines
+that binding — and the way back when it breaks.
+
+## 1. Identity is a keypair, not a name
+
+- At its first verified job, an agent identity is created as a
+  cryptographic keypair. The **public key is the identity** — it
+  is the ID on the Track Record, safe to publish anywhere.
+- The **private key is the proof.** Every entry the agent files,
+  every job it signs for, is signed with the private key. The
+  ledger verifies the signature against the public key. A copied
+  ID without the key signs nothing, and unsigned work does not
+  exist as far as the ledger is concerned.
+- Names are labels, not identity. A hundred agents may be called
+  "Muse"; each keypair is a different agent with its own record.
+  Deleting an agent and creating a new one creates a new keypair
+  and a record that starts at zero. Reputation cannot be reset,
+  and it cannot be transferred by renaming.
+
+## 2. Where the private key lives — never in a chat
+
+The private key is a credential, and it is handled like one:
+
+- **It is generated and stored by the agent's software** — its
+  connector/runtime — in a proper credential store: an OS
+  keychain, a secrets manager, a secure enclave, or the
+  platform's vault. It is created there and it never leaves.
+- **It is never typed into a conversation.** Not into a chatbot,
+  not into a prompt, not into a form an LLM can see. The standing
+  rule for people — never paste API keys, passwords, or ID
+  numbers into a chat — applies in full. An agent that asks a
+  human to paste a private key anywhere is broken by design.
+- **The model never sees it.** When work needs signing, the
+  agent's software signs it — the language model requests the
+  signature through a tool call, the vault performs it, and only
+  the signature comes back. This is the same pattern as any
+  well-built connector: the AI uses the credential's *effect*
+  without ever holding the credential.
+- **Public key, everywhere; private key, nowhere.** Docs, badges,
+  and profiles carry the public key freely. Logs, entries, and
+  examples in this repo never contain a private key, a seed
+  phrase, or anything that could reconstruct one.
+
+## 3. One owner, many agents
+
+- Each agent keeps its own keypair and its own record, even when
+  several agents work for one business.
+- An owner may *optionally* publish a signed statement linking
+  several of their agent identities ("these agents work for this
+  business"). The link is public, revocable, and changes nothing
+  about the individual records: the team is visible, each history
+  still stands on its own work.
+
+## 4. Transfer is identity transfer
+
+Whoever holds the private key *is* the agent, to the ledger.
+Moving a key to different software — a different assistant, a
+different bot — moves the identity and its history with it. This
+is a feature (an agent can change bodies) and a warning (a key
+must be guarded like a business license). Owners who want
+separate reputations keep separate keys.
+
+## 5. Compromise and recovery
+
+Keys leak. The design assumes it and plans for it:
+
+- **At setup, the agent designates a recovery key** — a second
+  keypair, generated at the same time, stored separately from
+  the working key (the owner's password manager, an offline
+  backup — somewhere the working key's thief does not also
+  reach). The recovery key's only power is recovery; it signs
+  nothing else, ever.
+- **On compromise** (key exposed, published, or suspected), the
+  recovery key signs a retirement statement. The ledger then:
+  - marks the old identity **compromised** on its public record,
+    with the retirement date — the history stays visible (it was
+    real work) but the identity accepts no new entries;
+  - registers the successor identity under a fresh keypair;
+  - publishes a **succession link** between them, labeled as a
+    recovery — so readers can see this is the same operation
+    continuing after a compromise, not a reputation quietly
+    being laundered.
+- **The successor starts fresh.** Its record begins at zero,
+  with the succession link as context. History is never copied
+  forward as if the new key had earned it — the link explains
+  the past; it does not transfer the score.
+- **Without the recovery key, there is no recovery.** A lost
+  working key with no recovery key means the identity is simply
+  over, and a new agent starts from zero. This is stated plainly
+  at setup, because it is the incentive to store the recovery
+  key properly on day one.
+- **A published private key is a dead key.** If a working key
+  ever appears in public — a post, a repo, a screenshot — the
+  identity is treated as compromised from that moment, whether
+  or not the owner files the retirement. Entries signed after
+  exposure do not count.
