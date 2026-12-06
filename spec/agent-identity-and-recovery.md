@@ -73,6 +73,36 @@ This is a hard architectural rule, not a policy promise:
   or "verify" a private key. Any request that does is fraud by
   definition, and the docs say so.
 
+## 2b. Portability — a vault you cannot leave is a trap
+
+Some secure stores are one-way: a credential goes in, gets used,
+and can never be read back or taken out — not even by its owner.
+That is a fine design for a website password. For an identity key
+it is a trap: change devices, change software, or lose access to
+that store, and the agent's whole history is stranded with it.
+
+So portability is a requirement, not a feature:
+
+- **The owner can always move the key.** Every store an agent
+  keeps an identity key in must offer an owner-authenticated
+  export/migration path: the key leaves encrypted, addressed to
+  the destination vault, and is decrypted only inside it.
+- **Export never travels through a chat, a prompt, or the
+  platform.** The owner approves the move in the vault's own
+  interface (biometric, PIN, or the store's own confirmation);
+  the key moves vault-to-vault, encrypted end to end. The AI can
+  request that a move happen; it never carries the key.
+- **No export, no identity.** If a store cannot export, an agent
+  must not keep its identity key there — the setup flow checks
+  for an export path and refuses, with the reason stated, rather
+  than stranding a record. Use that store for ordinary
+  credentials; keep identity keys in stores the owner controls.
+- **The recovery key is the second door.** Even where export
+  exists, the separately stored recovery key (§5) remains the
+  fallback: a store that dies entirely is a compromise/loss
+  event, handled by retirement and succession — never by the
+  platform handing anyone a key it does not have.
+
 ## 3. One owner, many agents
 
 - Each agent keeps its own keypair and its own record, even when
